@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MONOKROMA | Live Photo Booth Hitam Putih Eksklusif</title>
+    <meta name="description" content="Servis Live Photo Booth bertemakan hitam putih. Cetakan terus 4R. Abadikan memori klasik di majlis anda.">
+    
+    <!-- Google Fonts untuk tipografi yang elegan -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* CSS VARIABLES */
+        :root {
+            --black: #0a0a0a;
+            --white: #ffffff;
+            --grey-light: #f5f5f5;
+            --grey-dark: #333333;
+            --font-heading: 'Playfair Display', serif;
+            --font-body: 'Inter', sans-serif;
+            --transition: all 0.3s ease;
+        }
+
+        /* RESET & BASE */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--black);
+            background-color: var(--white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: var(--font-heading);
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* UTILITIES */
+        .container {
+            width: 100%;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .text-center { text-align: center; }
+        .mb-1 { margin-bottom: 8px; }
+        .mb-2 { margin-bottom: 16px; }
+        .mb-3 { margin-bottom: 24px; }
+        .mb-4 { margin-bottom: 32px; }
+        .mb-5 { margin-bottom: 48px; }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px 32px;
+            font-size: 16px;
+            font-weight: 600;
+            font-family: var(--font-body);
+            border: 2px solid var(--black);
+            cursor: pointer;
+            transition: var(--transition);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-primary {
+            background-color: var(--black);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--white);
+            color: var(--black);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--black);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--black);
+            color: var(--white);
+        }
+
+        /* NAVIGATION */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(5px);
+            z-index: 1000;
+            border-bottom: 1px solid var(--grey-light);
+            transition: var(--transition);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+        }
+
+        .logo {
+            font-family: var(--font-heading);
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+        }
+
+        .nav-links a {
+            font-weight: 500;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 1px;
+            bottom: -4px;
+            left: 0;
+            background-color: var(--black);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        /* HERO SECTION */
+        .hero {
+            padding: 160px 0 100px;
+            background-color: var(--grey-light);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 56px;
+            margin-bottom: 24px;
+            letter-spacing: -1px;
+        }
+
+        .hero p {
+            font-size: 20px;
+            color: var(--grey-dark);
+            margin-bottom: 40px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-images {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            margin-top: 60px;
+        }
+
+        .hero-img {
+            width: 250px;
+            height: 350px;
+            object-fit: cover;
+            border: 8px solid var(--white);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            transform: rotate(-3deg);
+            transition: var(--transition);
+        }
+
+        .hero-img:nth-child(2) {
+            transform: translateY(30px) rotate(2deg);
+        }
+
+        .hero-img:nth-child(3) {
+            transform: rotate(4deg);
+        }
+
+        .hero-img:hover {
+            transform: translateY(-10px) rotate(0);
+            z-index: 3;
+        }
+
+        /* CONCEPT SECTION */
+        .concept {
+            padding: 100px 0;
+        }
+
+        .concept-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 64px;
+            align-items: center;
+        }
+
+        .concept-text h2 {
+            font-size: 40px;
+            margin-bottom: 24px;
+        }
+
+        .concept-text p {
+            font-size: 18px;
+            color: var(--grey-dark);
+            margin-bottom: 24px;
+        }
+
+        .concept-features {
+            list-style: none;
+            margin-top: 32px;
+        }
+
+        .concept-features li {
+            font-size: 16px;
+            font-weight: 500;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .concept-features li::before {
+            content: '✓';
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            width: 24px;
+            height: 24px;
+            background-color: var(--black);
+            color: var(--white);
+            border-radius: 50%;
+            font-size: 12px;
+        }
+
+        /* PACKAGE SECTION */
+        .package {
+            padding: 100px 0;
+            background-color: var(--black);
+            color: var(--white);
+        }
+
+        .package-header {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto 64px;
+        }
+
+        .package-header h2 {
+            font-size: 40px;
+            margin-bottom: 16px;
+        }
+
+        .package-card {
+            background-color: var(--white);
+            color: var(--black);
+            max-width: 500px;
+            margin: 0 auto;
+            padding: 48px;
+            text-align: center;
+            position: relative;
+        }
+
+        .package-card::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            right: 10px;
+            bottom: 10px;
+            border: 2px solid var(--grey-dark);
+            z-index: 0;
+        }
+
+        .package-card-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .price {
+            font-family: var(--font-heading);
+            font-size: 64px;
+            font-weight: 700;
+            line-height: 1;
+            margin: 24px 0;
+        }
+
+        .price span {
+            font-size: 24px;
+            font-family: var(--font-body);
+            font-weight: 400;
+            vertical-align: top;
+        }
+
+        .package-details {
+            list-style: none;
+            margin: 32px 0;
+            text-align: left;
+            border-top: 1px solid var(--grey-light);
+            padding-top: 32px;
+        }
+
+        .package-details li {
+            padding: 12px 0;
+            border-bottom: 1px solid var(--grey-light);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .package-details li strong {
+            font-family: var(--font-heading);
+            font-size: 18px;
+        }
+
+        .addon {
+            background-color: var(--grey-light);
+            padding: 16px;
+            margin-top: 24px;
+            font-size: 14px;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        /* GALLERY SECTION */
+        .gallery {
+            padding: 100px 0;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 16px;
+        }
+
+        .gallery-item {
+            aspect-ratio: 2/3;
+            overflow: hidden;
+            background-color: var(--grey-light);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(100%) contrast(120%);
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+
+        /* FAQ SECTION */
+        .faq {
+            padding: 100px 0;
+            background-color: var(--grey-light);
+        }
+
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .accordion {
+            background-color: var(--white);
+            border: 1px solid #e0e0e0;
+            margin-bottom: 16px;
+        }
+
+        .accordion-header {
+            width: 100%;
+            padding: 24px;
+            text-align: left;
+            background: none;
+            border: none;
+            font-family: var(--font-heading);
+            font-size: 20px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .accordion-icon {
+            font-size: 24px;
+            font-weight: 300;
+            transition: var(--transition);
+        }
+
+        .accordion-content {
+            padding: 0 24px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+
+        .accordion-content p {
+            padding-bottom: 24px;
+            color: var(--grey-dark);
+        }
+
+        .accordion.active .accordion-icon {
+            transform: rotate(45deg);
+        }
+
+        /* FOOTER */
+        footer {
+            background-color: var(--black);
+            color: var(--white);
+            padding: 80px 0 40px;
+            text-align: center;
+        }
+
+        .footer-logo {
+            font-family: var(--font-heading);
+            font-size: 32px;
+            letter-spacing: 4px;
+            margin-bottom: 24px;
+        }
+
+        .footer-contact {
+            margin-bottom: 48px;
+            font-size: 18px;
+            color: #cccccc;
+        }
+
+        .copyright {
+            font-size: 14px;
+            color: #888888;
+            border-top: 1px solid #333333;
+            padding-top: 32px;
+        }
+
+        /* RESPONSIVE DESIGN */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 80px;
+                left: 0;
+                width: 100%;
+                background-color: var(--white);
+                flex-direction: column;
+                padding: 24px;
+                text-align: center;
+                border-bottom: 1px solid var(--grey-light);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 40px;
+            }
+
+            .hero-images {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .hero-img {
+                transform: rotate(0) !important;
+                margin-bottom: 16px;
+            }
+
+            .concept-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .package-card {
+                padding: 32px 24px;
+            }
+            
+            .price {
+                font-size: 48px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVIGATION -->
+    <nav>
+        <div class="container nav-container">
+            <div class="logo">MONOKROMA</div>
+            <div class="nav-links">
+                <a href="#konsep">Konsep</a>
+                <a href="#pakej">Pakej Harga</a>
+                <a href="#galeri">Galeri</a>
+                <a href="#faq">FAQ</a>
+            </div>
+            <button class="mobile-menu-btn" onclick="toggleMenu()">☰</button>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="container hero-content">
+            <h1 class="mb-3">Keanggunan Klasik Yang Kekal Selamanya.</h1>
+            <p>Beri kelainan pada majlis anda dengan servis Live Photo Booth eksklusif MONOKROMA. Kami merakam memori anda dalam rona hitam putih yang estetik, dan terus dicetak ke atas kertas 4R.</p>
+            <a href="#" onclick="sendWhatsApp(event)" class="btn btn-primary">Tempah Tarikh Anda Sekarang</a>
+        </div>
+        
+        <div class="container hero-images">
+            <!-- Menggunakan placeholder imej monokrom -->
+            <img src="https://picsum.photos/300/400?grayscale&random=1" alt="Monokroma Sample 1" class="hero-img">
+            <img src="https://picsum.photos/300/400?grayscale&random=2" alt="Monokroma Sample 2" class="hero-img">
+            <img src="https://picsum.photos/300/400?grayscale&random=3" alt="Monokroma Sample 3" class="hero-img">
+        </div>
+    </section>
+
+    <!-- KONSEP SECTION -->
+    <section id="konsep" class="concept container">
+        <div class="concept-grid">
+            <div class="concept-image">
+                <img src="https://picsum.photos/600/800?grayscale&random=4" alt="Photo Booth Setup" style="width: 100%; border-radius: 4px;">
+            </div>
+            <div class="concept-text">
+                <h4 style="color: #666; text-transform: uppercase; letter-spacing: 2px; font-size: 14px;" class="mb-2">Kenapa Monokroma?</h4>
+                <h2>Bukan Sekadar Gambar Biasa, Ia Adalah Seni.</h2>
+                <p>Warna hitam putih menyingkirkan gangguan warna, memfokuskan sepenuhnya pada emosi, senyuman, dan detik bahagia tetamu anda. Sesuai untuk majlis perkahwinan, majlis korporat, atau sambutan eksklusif.</p>
+                <p>Pasukan kami menguruskan semuanya dari awal hingga akhir, memastikan tetamu anda pulang dengan buah tangan yang paling bermakna.</p>
+                
+                <ul class="concept-features">
+                    <li>Kualiti cetakan studio yang tajam & tahan lama</li>
+                    <li>Tema estetik yang 'timeless' & kelihatan mahal</li>
+                    <li>Proses tangkapan dan cetakan yang sangat pantas</li>
+                    <li>Sesuai digayakan untuk sebarang jenis tema majlis</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- PACKAGE SECTION -->
+    <section id="pakej" class="package">
+        <div class="container">
+            <div class="package-header">
+                <h2>Pakej Eksklusif MONOKROMA</h2>
+                <p>Harga telus, tiada caj tersembunyi. Segala yang anda perlukan untuk menyerikan majlis anda dalam satu pakej lengkap yang berbaloi.</p>
+            </div>
+
+            <div class="package-card">
+                <div class="package-card-content">
+                    <h3 style="text-transform: uppercase; letter-spacing: 2px; color: #666; font-size: 16px;">Pakej Signature</h3>
+                    <div class="price"><span>RM</span>899</div>
+                    <p style="color: #666;">Untuk 3 Jam Operasi</p>
+
+                    <ul class="package-details">
+                        <li><span>Tempoh Masa</span> <strong>3 Jam</strong></li>
+                        <li><span>Hasil Cetakan</span> <strong>Kertas 4R Segera</strong></li>
+                        <li><span>Krew Bertugas</span> <strong>2 Orang Profesional</strong></li>
+                        <li><span>Tema Warna</span> <strong>100% Hitam Putih</strong></li>
+                        <li><span>Softcopy</span> <strong>Disediakan (Link)</strong></li>
+                    </ul>
+
+                    <a href="#" onclick="sendWhatsApp(event)" class="btn btn-primary" style="width: 100%;">Book Tarikh Ini</a>
+
+                    <div class="addon">
+                        Mahukan lebih masa? <br>
+                        <strong>Add-on: RM 200 / jam tambahan</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALERI SECTION -->
+    <section id="galeri" class="gallery container">
+        <div class="text-center mb-5">
+            <h2>Detik Yang Telah Dirakam</h2>
+            <p style="color: #666; margin-top: 16px;">Setiap senyuman adalah memori berharga.</p>
+        </div>
+        <div class="gallery-grid">
+            <div class="gallery-item"><img src="https://drive.google.com/file/d/1phGII7aouQcspfE0j_LE3eRfxnvIKy_y/view?usp=drive_link" alt="Gallery"></div>
+            <div class="gallery-item"><img src="https://picsum.photos/400/600?grayscale&random=6" alt="Gallery"></div>
+            <div class="gallery-item"><img src="https://picsum.photos/400/600?grayscale&random=7" alt="Gallery"></div>
+            <div class="gallery-item"><img src="https://picsum.photos/400/600?grayscale&random=8" alt="Gallery"></div>
+            <div class="gallery-item"><img src="https://picsum.photos/400/600?grayscale&random=9" alt="Gallery"></div>
+            <div class="gallery-item"><img src="https://picsum.photos/400/600?grayscale&random=10" alt="Gallery"></div>
+            <div class="gallery-item"><img src="https://picsum.photos/400/600?grayscale&random=11" alt="Gallery"></div>
+            <div class="gallery-item"><img src="https://picsum.photos/400/600?grayscale&random=12" alt="Gallery"></div>
+        </div>
+    </section>
+
+    <!-- FAQ SECTION -->
+    <section id="faq" class="faq">
+        <div class="container faq-container">
+            <h2 class="text-center mb-5">Soalan Lazim (FAQ)</h2>
+            
+            <div class="accordion">
+                <button class="accordion-header">
+                    Adakah gambar dicetak terus di majlis?
+                    <span class="accordion-icon">+</span>
+                </button>
+                <div class="accordion-content">
+                    <p>Ya! Gambar akan dicetak secara 'live' sebaik sahaja tetamu anda selesai bergambar. Kami menggunakan pencetak berkualiti tinggi untuk hasil yang pantas dan memuaskan di atas kertas saiz 4R.</p>
+                </div>
+            </div>
+
+            <div class="accordion">
+                <button class="accordion-header">
+                    Boleh saya tambah jam operasi pada hari kejadian?
+                    <span class="accordion-icon">+</span>
+                </button>
+                <div class="accordion-content">
+                    <p>Boleh. Walau bagaimanapun, ia tertakluk kepada kelapangan krew. Harga untuk penambahan jam adalah RM200 bagi setiap jam. Kami sangat menyarankan anda untuk menetapkan tempoh masa yang cukup sebelum majlis berlangsung.</p>
+                </div>
+            </div>
+
+            <div class="accordion">
+                <button class="accordion-header">
+                    Adakah perkhidmatan ini hanya untuk gambar hitam putih?
+                    <span class="accordion-icon">+</span>
+                </button>
+                <div class="accordion-content">
+                    <p>Ya, MONOKROMA adalah sebuah jenama yang eksklusif dengan tema Hitam & Putih. Ini adalah keunikan (signature) servis kami untuk memberikan hasil gambar yang lebih klasik, elegan dan 'timeless'.</p>
+                </div>
+            </div>
+
+            <div class="accordion">
+                <button class="accordion-header">
+                    Bagaimana cara untuk menempah slot?
+                    <span class="accordion-icon">+</span>
+                </button>
+                <div class="accordion-content">
+                    <p>Hanya perlu tekan butang tempahan di laman web ini, dan anda akan terus dihubungkan ke WhatsApp kami (018-3214090). Nyatakan tarikh dan lokasi majlis anda untuk semakan kelapangan jadual kami.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-logo">MONOKROMA</div>
+            <p class="footer-contact">
+                Pertanyaan & Tempahan:<br>
+                <a href="#" onclick="sendWhatsApp(event)" style="font-size: 24px; font-weight: 600; color: white; display: inline-block; margin-top: 16px;">
+                    +60 18-321 4090
+                </a>
+            </p>
+            <div style="margin-bottom: 40px;">
+                <a href="#" onclick="sendWhatsApp(event)" class="btn btn-outline" style="border-color: white; color: white;">
+                    Whatsapp Kami Sekarang
+                </a>
+            </div>
+            <div class="copyright">
+                &copy; <span id="year"></span> MONOKROMA Live Photo Booth. Hak Cipta Terpelihara.
+            </div>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // Set tahun semasa pada footer
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Fungsi Toggle Menu untuk Mobile
+        function toggleMenu() {
+            const navLinks = document.querySelector('.nav-links');
+            navLinks.classList.toggle('active');
+        }
+
+        // Fungsi Auto-close mobile menu bila link ditekan
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.querySelector('.nav-links').classList.remove('active');
+            });
+        });
+
+        // Fungsi Accordion untuk FAQ
+        const accordions = document.querySelectorAll('.accordion-header');
+        
+        accordions.forEach(acc => {
+            acc.addEventListener('click', function() {
+                // Tutup accordion lain jika ada yang terbuka
+                accordions.forEach(otherAcc => {
+                    if (otherAcc !== this) {
+                        otherAcc.parentElement.classList.remove('active');
+                        otherAcc.nextElementSibling.style.maxHeight = null;
+                    }
+                });
+
+                // Buka/Tutup accordion semasa
+                this.parentElement.classList.toggle('active');
+                const content = this.nextElementSibling;
+                
+                if (content.style.maxHeight) {
+                    content.style.maxHeight = null;
+                } else {
+                    content.style.maxHeight = content.scrollHeight + "px";
+                }
+            });
+        });
+
+        // Fungsi Penghantaran WhatsApp Terus
+        function sendWhatsApp(e) {
+            e.preventDefault();
+            const phoneNumber = "60183214090";
+            const message = "Hai MONOKROMA! Saya berminat untuk dapatkan servis Live Photo Booth Pakej RM899. Boleh bantu semak kekosongan tarikh majlis saya?";
+            const whatsappURL = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+            
+            // Buka di tab baru
+            window.open(whatsappURL, '_blank');
+        }
+    </script>
+</body>
+</html>
